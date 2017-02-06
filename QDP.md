@@ -6,7 +6,7 @@ version 0.0.1
 
 *-->* - [arnaux](https://github.com/games4nerds/arnaux) based message
 
-### Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
+### ❓ Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
 
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
