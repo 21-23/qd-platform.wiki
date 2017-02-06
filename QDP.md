@@ -209,7 +209,7 @@ Player:
 
 5. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
-```js
+```json
        {
             to: '_qd-ui',
             message: {
