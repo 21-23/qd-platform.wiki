@@ -23,7 +23,7 @@ version 0.0.1
             }
         }
 
-### ❓ Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
+### 〽️ Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
 ??? Add puzzle index + game id ???
 
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
@@ -120,10 +120,10 @@ GameMaster:
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
         {
-            to: 'StateService',
+            to: 'state-service',
             message: {
-                type: 'user-connected',
-                gameId: 'rsconf-2017',
+                name: 'user-connected',
+                sessionId: 'rsconf-2017',
                 userId: 'abcd-1234-qwer-5678',
             }
         }
@@ -131,10 +131,10 @@ GameMaster:
 3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
         {
-            to: 'front-end-service',
+            to: 'front-service',
             message: {
-                type: 'game-state',
-                gameId: 'rsconf-2017',
+                name: 'game-state',
+                sessionId: 'rsconf-2017',
                 userId: 'abcd-1234-qwer-5678',
                 ???
             }
@@ -149,10 +149,10 @@ GameMaster:
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
         {
-            to: 'StateService',
+            to: 'state-service',
             message: {
-                type: 'user-disconnected',
-                gameId: 'rsconf-2017',
+                name: 'user-disconnected',
+                sessionId: 'rsconf-2017',
                 userId: 'abcd-1234-qwer-5678',
             }
         }
@@ -162,22 +162,22 @@ GameMaster:
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
         {
-            to: 'front-end-service',
+            to: 'front-service',
             message: {
-                type: 'new-puzzle',
+                name: 'new-puzzle',
                 index: 3,
                 phase: 'idle',
-                gameId: 'rsconf-2017',
+                sessionId: 'rsconf-2017',
             }
         }
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
         {
-            to: 'StateService',
+            to: 'state-service',
             message: {
-                type: 'new-puzzle',
-                gameId: 'rsconf-2017',
+                name: 'new-puzzle',
+                sessionId: 'rsconf-2017',
                 index: 3,
                 phase: 'idle',
             }
@@ -186,10 +186,10 @@ GameMaster:
 3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
         {
-            to: 'front-end-service',
+            to: 'front-service',
             message: {
-                type: 'new-puzzle',
-                gameId: 'rsconf-2017',
+                name: 'new-puzzle',
+                sessionId: 'rsconf-2017',
                 index: 3,
                 phase: 'idle'
             }
@@ -200,7 +200,7 @@ GameMaster:
         {
             to: '_qd-ui',
             message: {
-                type: 'new-puzzle',
+                name: 'new-puzzle',
                 index: 3,
                 phase: 'idle'
             }
