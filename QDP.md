@@ -4,10 +4,10 @@ version 0.0.1
 
 ## Service Identities
 
-  "state-service" (Redemption)
-  "messenger" (Arnaux)
-  "front-service" 
-  "sandbox-service" (Zandbak)
+* "state-service" (Redemption)
+* "messenger" (Arnaux)
+* "front-service" 
+* "sandbox-service" (Zandbak)
 
 *->*  - internal message (e.g. from the UI to front-end-service)
 
