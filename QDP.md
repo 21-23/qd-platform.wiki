@@ -29,9 +29,9 @@ version 0.0.1
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
         {
-            to: 'front-end-service',
+            to: 'front-service',
             message: {
-                type: 'solution',
+                name: 'solution',
                 input: 'map()'
             }
         }
@@ -39,11 +39,12 @@ version 0.0.1
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
         {
-            to: 'StateService',
+            to: 'state-service',
             message: {
-                type: 'solution',
+                name: 'participant.input',
                 input: 'map()',
-                userId: 'abcd-1234-qwer-5678',
+                sessionId: 'rs-conf-2017',
+                participantId: 'abcd-1234-qwer-5678',
                 timestamp: 1486383595315
             }
         }
@@ -51,10 +52,10 @@ version 0.0.1
 3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
         {
-            to: 'zandbak-service',
+            to: 'sandbox-service',
             message: {
-                type: 'solution',
-                input: 'map()',
+                name: 'solution.evaluate',
+                solution: 'map()',
                 taskId: 'task-0'
             }
         }
@@ -62,46 +63,53 @@ version 0.0.1
 4. [zandbak-service](https://github.com/games4nerds/zandbak-service) --> [redemption](https://github.com/games4nerds/redemption):
 
         {
-            to: 'StateService',
+            to: 'state-service',
             message: {
-                type: 'solved',
-                task: {
-                    type: 'solution',
-                    input: 'map()',
-                    taskId: 'task-0'
-                },
-                error: null, // TODO: string? JS object?
-                result: [14, 18] // TODO: string? JS object?
+                name: 'solution.evaluated',
+                taskId: 'task-0',
+                error{null|String}: "PipeError: EPIPE",
+                result{?}: [14, 18] // TODO: string? JS object?
             }
         }
 
-5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service) (sent to gameMaster too): 
 
         {
-            to: 'front-end-service',
+            to: 'front-service',            
             message: {
-                type: 'solved',
-                input: 'map()',
-                userId: 'abcd-1234-qwer-5678',
-                timestamp: 1486383595315,
-                error: null,
-                result: [14, 18],
+                name: 'solution.evaluated',
+                sessionId: 'rs-conf-2017',
+                participantId: 'abcd-1234-qwer-5678',
+                error{String|null}: "TypeError: :(",
+                result{?}: [14, 18],
+                time: 201200, //ms
+                length: 37,
                 correct: false
             }
         }
 
-6. redemption -> game-master???
+6. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
-7. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+Player:
+        {
+            to: '_qd-ui',            
+            message: {
+                name: 'solution.evaluated',
+                error{String|null}: "TypeError: :(",
+                result{?}: [14, 18],
+                correct: false
+            }
+        }
+
+GameMaster: 
 
         {
-            to: '_qd-ui',
+            to: 'front-service',            
             message: {
-                type: 'solved',
-                input: 'map()',
-                timestamp: 1486383595315,
-                error: null,
-                result: [14, 18],
+                name: 'solution.evaluated',
+                participantId: 'abcd-1234-qwer-5678',
+                time: 201200, //ms
+                length: 37,
                 correct: false
             }
         }
