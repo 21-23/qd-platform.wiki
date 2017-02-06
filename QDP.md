@@ -1,5 +1,89 @@
-QDP (QuickDraw Protocol)
+# QDP (QuickDraw Protocol)
 
-version 0
+version 0.0.1
 
+*->*  - internal message (e.g. from the UI to front-end-service)
 
+*-->* - [arnaux](https://github.com/games4nerds/arnaux) based message
+
+### Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
+
+1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
+
+        {
+            to: 'front-end-service',
+            message: {
+                type: 'solution',
+                input: 'map()'
+            }
+        }
+
+2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
+
+        {
+            to: 'StateService',
+            message: {
+                type: 'solution',
+                input: 'map()',
+                userId: 'abcd-1234-qwer-5678',
+                timestamp: 1486383595315
+            }
+        }
+
+3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+
+        {
+            to: 'zandbak-service',
+            message: {
+                type: 'solution',
+                input: 'map()',
+                taskId: 'task-0'
+            }
+        }
+
+4. [zandbak-service](https://github.com/games4nerds/zandbak-service) --> [redemption](https://github.com/games4nerds/redemption):
+
+        {
+            to: 'StateService',
+            message: {
+                type: 'solved',
+                task: {
+                    type: 'solution',
+                    input: 'map()',
+                    taskId: 'task-0'
+                },
+                error: null, // TODO: string? JS object?
+                result: [14, 18] // TODO: string? JS object?
+            }
+        }
+
+5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+        {
+            to: 'front-end-service',
+            message: {
+                type: 'solved',
+                input: 'map()',
+                userId: 'abcd-1234-qwer-5678',
+                timestamp: 1486383595315,
+                error: null,
+                result: [14, 18],
+                correct: false
+            }
+        }
+
+5.1 redemption -> game-master???
+
+6. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+
+        {
+            to: '_qd-ui',
+            message: {
+                type: 'solved',
+                input: 'map()',
+                timestamp: 1486383595315,
+                error: null,
+                result: [14, 18],
+                correct: false
+            }
+        }
