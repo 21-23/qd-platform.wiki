@@ -72,9 +72,9 @@ version 0.0.1
             }
         }
 
-5. redemption -> game-master???
+6. redemption -> game-master???
 
-6. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+7. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
 
         {
             to: '_qd-ui',
