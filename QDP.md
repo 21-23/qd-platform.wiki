@@ -163,9 +163,8 @@ version 0.0.1
         {
             to: 'front-service',
             message: {
-                name: 'new-puzzle',
+                name: 'select-puzzle',
                 index: 3,
-                phase: 'idle',
                 sessionId: 'rsconf-2017',
             }
         }
@@ -175,10 +174,9 @@ version 0.0.1
         {
             to: 'state-service',
             message: {
-                name: 'new-puzzle',
+                name: 'puzzleIndex.set',
                 sessionId: 'rsconf-2017',
-                index: 3,
-                phase: 'idle',
+                puzzleIndex: 3
             }
         }
 
@@ -187,20 +185,41 @@ version 0.0.1
         {
             to: 'front-service',
             message: {
-                name: 'new-puzzle',
+                name: 'puzzle.changed',
                 sessionId: 'rsconf-2017',
-                index: 3,
-                phase: 'idle'
+                puzzleIndex: 3,
+                puzzleName: 'Map',
+                timeLimit: 180
             }
         }
 
-4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+
+Player:
 
         {
             to: '_qd-ui',
             message: {
-                name: 'new-puzzle',
-                index: 3,
-                phase: 'idle'
+                name: 'puzzle.changed',
+                puzzleIndex: 3,
+                puzzleName: 'Map',
+                timeLimit: 180
             }
         }
+
+5. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+
+```js
+       {
+            to: '_qd-ui',
+            message: {
+                name: 'puzzle.changed',
+                puzzleIndex: 3,
+                puzzleName: 'Map',
+                timeLimit: 180
+            }
+        }
+```
+
+### ❓ Game master connects to their session:
+
