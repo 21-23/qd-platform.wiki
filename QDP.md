@@ -67,8 +67,8 @@ version 0.0.1
             message: {
                 name: 'solution.evaluated',
                 taskId: 'task-0',
-                error{null|String}: "PipeError: EPIPE",
-                result{?}: [14, 18] // TODO: string? JS object?
+                error{null|Object}: "PipeError: EPIPE",
+                result{null|Object}: [14, 18]
             }
         }
 
@@ -80,8 +80,8 @@ version 0.0.1
                 name: 'solution.evaluated',
                 sessionId: 'rs-conf-2017',
                 participantId: 'abcd-1234-qwer-5678',
-                error{String|null}: "TypeError: :(",
-                result{?}: [14, 18],
+                error{null|Object}: "TypeError: :(",
+                result{null|Object}: [14, 18],
                 time: 201200, //ms
                 length: 37,
                 correct: false
@@ -95,8 +95,8 @@ version 0.0.1
                     to: '_qd-ui',            
                     message: {
                         name: 'solution.evaluated',
-                        error{String|null}: "TypeError: :(",
-                        result{?}: [14, 18],
+                        error{null|Objectl}: "TypeError: :(",
+                        result{null|Object}: [14, 18],
                         correct: false
                     }
                 }
