@@ -17,6 +17,7 @@ version 0.0.1
         }
 
 ### ❓ Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
+??? Add puzzle index + game id ???
 
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
@@ -125,3 +126,67 @@ version 0.0.1
         }
 
 4. redemption -> game-master???
+
+### ❓ User dis-connection flow (user (*abcd-1234-qwer-5678*) closes the *game.html* page with game-id *rsconf-2017*:
+
+1. [_qf-ui](https://github.com/games4nerds/_qd-ui) drops a ws connection to [fe-service](https://github.com/games4nerds/front-end-service).
+
+2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
+
+        {
+            to: 'StateService',
+            message: {
+                type: 'user-disconnected',
+                gameId: 'rsconf-2017',
+                userId: 'abcd-1234-qwer-5678',
+            }
+        }
+
+### ❓ Game master selects a puzzle (click on puzzle number 4):
+
+1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
+
+        {
+            to: 'front-end-service',
+            message: {
+                type: 'new-puzzle',
+                index: 3,
+                phase: 'idle',
+                gameId: 'rsconf-2017',
+            }
+        }
+
+2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
+
+        {
+            to: 'StateService',
+            message: {
+                type: 'new-puzzle',
+                gameId: 'rsconf-2017',
+                index: 3,
+                phase: 'idle',
+            }
+        }
+
+3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+        {
+            to: 'front-end-service',
+            message: {
+                type: 'new-puzzle',
+                gameId: 'rsconf-2017',
+                index: 3,
+                phase: 'idle'
+            }
+        }
+
+4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+
+        {
+            to: '_qd-ui',
+            message: {
+                type: 'new-puzzle',
+                index: 3,
+                phase: 'idle'
+            }
+        }
