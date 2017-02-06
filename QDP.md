@@ -207,19 +207,108 @@ Player:
             }
         }
 
-5. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+### ❓ Game master starts a round (click on the "Start" button):
 
-```json
+1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
+
+```js
        {
-            to: '_qd-ui',
+            to: 'front-service',
             message: {
-                name: 'puzzle.changed',
-                puzzleIndex: 3,
-                puzzleName: 'Map',
-                timeLimit: 180
+                name: 'start-round'
             }
         }
 ```
 
+2.  [fe-service](https://github.com/games4nerds/front-end-service) --> 
+[redemption](https://github.com/games4nerds/redemption):
+
+```js
+       {
+            to: 'state-service',
+            message: {
+                name: 'roundPhase.set',
+                roundPhase: "countdown",
+                sessionId: 'rsconf-2017'
+            }
+        }
+```
+
+3.[redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+
+```js
+       {
+            to: 'sandbox-service',
+            message: {
+                name: 'sandbox.reset',
+                input{JSON}: '[]',
+                settings: {
+                    timeout: 50,
+                    reloadWorkers: false,
+                    refillWorkers: false
+                }
+            }
+       }
+```
+
+4.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+```js
+       {
+            to: 'front-service',
+            message: {
+                name: 'roundPhase.changed',
+                roundPhase: "countdown",
+                sessionId: 'rsconf-2017'
+            }
+        }
+```
+
+5. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+
+```js
+       {
+            to: '_qd-ui',
+            message: {
+                name: 'start-round'
+            }
+        }
+```
+
+
+6.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+```js
+       {
+            to: 'front-service',
+            message: {
+                name: 'startCountdown.changed',
+                startCountdown: 3,
+                sessionId: 'rsconf-2017'
+            }
+        }
+```
+
+
+7. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+
+```js
+       {
+            to: '_qd-ui',
+            message: {
+                name: 'startCountdown.changed',
+                startCountdown: 3                
+            }
+        }
+```
+
+
+
+Steps 6. and 7. are repeated until startCountdown is 0 (including).
+
+
+
 ### ❓ Game master connects to their session:
+
+
 
