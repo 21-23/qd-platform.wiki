@@ -97,17 +97,19 @@ version 0.0.1
 6. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     Player:
+
     ```js
-        {
-            to: '_qd-ui',            
-            message: {
-                name: 'solution.evaluated',
-                error{null|Objectl}: "TypeError: :(",
-                result{null|Object}: [14, 18],
-                time: 2, //s
-                correct: false
-            }
+    {
+        to: '_qd-ui',            
+        message: {
+            name: 'solution.evaluated',
+            error{null|Objectl}: "TypeError: :(",
+            result{null|Object}: [14, 18],
+            time: 2, //s
+            correct: false
         }
+    }
+    ```
 
     GameMaster:
     ```js
