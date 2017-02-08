@@ -237,7 +237,7 @@ version 0.0.1
 1. [_qd-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'start-round'
@@ -249,7 +249,7 @@ version 0.0.1
 [redemption](https://github.com/games4nerds/redemption):
 
     ```js
-   {
+    {
         to: 'state-service',
         message: {
             name: 'roundPhase.set',
@@ -262,7 +262,7 @@ version 0.0.1
 3.[redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
     ```js
-   {
+    {
         to: 'sandbox-service',
         message: {
             name: 'sandbox.set',
@@ -273,7 +273,7 @@ version 0.0.1
                 refillWorkers: false
             }
         }
-   }
+    }
     ```
 
 4.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
@@ -334,7 +334,7 @@ Steps 6. and 7. are repeated until startCountdown is 0 (including).
 8.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'roundPhase.changed',
@@ -347,20 +347,20 @@ Steps 6. and 7. are repeated until startCountdown is 0 (including).
 9. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     ```js
-   {
+    {
         to: '_qd-ui',
         message: {
             name: 'roundPhase.changed',
             roundPhase: "game"
         }
-   }
+    }
     ```
 
 
 10.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'puzzle',
@@ -374,27 +374,27 @@ Steps 6. and 7. are repeated until startCountdown is 0 (including).
 11. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
 
     ```js
-   {
+    {
         to: '_qd-ui',
         message: {
             name: 'puzzle',
             input: '[]',
             expected: '{}' 
         }
-   }
+    }
     ```
 
 12. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'roundCountdown.changed',
             roundCountdown: 180,
             sessionId: 'rsconf-2017'
         }
-   }
+    }
     ```
 
 13. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
