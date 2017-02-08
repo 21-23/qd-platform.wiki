@@ -79,33 +79,35 @@ version 0.0.1
     ```
 5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service) (sent to gameMaster too): 
 
+    ```js
+    {
+        to: 'front-service',            
+        message: {
+            name: 'solution.evaluated',
+            sessionId: 'rs-conf-2017',
+            participantId: 'abcd-1234-qwer-5678',
+            error{null|Object}: "TypeError: :(",
+            result{null|Object}: [14, 18],
+            time: 201200, //ms
+            length: 37,
+            correct: false
+        }
+    }
+    ```
+6. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+
+    Player:
+    ```js
         {
-            to: 'front-service',            
+            to: '_qd-ui',            
             message: {
                 name: 'solution.evaluated',
-                sessionId: 'rs-conf-2017',
-                participantId: 'abcd-1234-qwer-5678',
-                error{null|Object}: "TypeError: :(",
+                error{null|Objectl}: "TypeError: :(",
                 result{null|Object}: [14, 18],
-                time: 201200, //ms
-                length: 37,
+                time: 2, //s
                 correct: false
             }
         }
-
-6. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
-
-        Player:
-                {
-                    to: '_qd-ui',            
-                    message: {
-                        name: 'solution.evaluated',
-                        error{null|Objectl}: "TypeError: :(",
-                        result{null|Object}: [14, 18],
-                        time: 2, //s
-                        correct: false
-                    }
-                }
 
         GameMaster: 
                 {
