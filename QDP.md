@@ -438,21 +438,21 @@ version 0.0.1
     }
     ```
 
-3.[redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
     ```js
-   {
+    {
         to: 'sandbox-service',
         message: {
             name: 'sandbox.reset'
         }
-   }
+    }
     ```
 
-4.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+4. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'roundPhase.changed',
