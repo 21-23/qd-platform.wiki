@@ -14,41 +14,44 @@ version 0.0.1
 *-->* - [arnaux](https://github.com/games4nerds/arnaux) based message
 
 ### ✅ [Arnaux](https://github.com/games4nerds/arnaux) chekin ([helper](https://github.com/games4nerds/message-factory/blob/master/app/arnaux-messages.js#L6)):
-
-        {
-            to: 'messenger',
-            message: {
-                name: 'checkin',
-                identity: 'zandbak-service'
-            }
-        }
-
+```js
+{
+    to: 'messenger',
+    message: {
+        name: 'checkin',
+        identity: 'zandbak-service'
+    }
+}
+```
 ### 〽️ Solution flow (user (*abcd-1234-qwer-5678*) adds a new character in input *map()*:
 ??? Add puzzle index + game id ???
 
-1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
+1. [_qd-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
-        {
-            to: 'front-service',
-            message: {
-                name: 'solution',
-                input: 'map()'
-            }
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'solution',
+            input: 'map()'
         }
+    }
+    ```
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
-        {
-            to: 'state-service',
-            message: {
-                name: 'participant.input',
-                input: 'map()',
-                sessionId: 'rs-conf-2017',
-                participantId: 'abcd-1234-qwer-5678',
-                timestamp: 1486383595315
-            }
+    ```js
+    {
+        to: 'state-service',
+        message: {
+            name: 'participant.input',
+            input: 'map()',
+            sessionId: 'rs-conf-2017',
+            participantId: 'abcd-1234-qwer-5678',
+            timestamp: 1486383595315
         }
-
+    }
+    ```
 3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
         {
