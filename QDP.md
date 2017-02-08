@@ -65,17 +65,17 @@ version 0.0.1
     }
     ```
 4. [zandbak-service](https://github.com/games4nerds/zandbak-service) --> [redemption](https://github.com/games4nerds/redemption):
-
-        {
-            to: 'state-service',
-            message: {
-                name: 'solution.evaluated',
-                taskId: 'task-0',
-                error{null|Object}: "PipeError: EPIPE",
-                result{null|Object}: [14, 18]
-            }
+    ```js
+    {
+        to: 'state-service',
+        message: {
+            name: 'solution.evaluated',
+            taskId: 'task-0',
+            error{null|Object}: "PipeError: EPIPE",
+            result{null|Object}: [14, 18]
         }
-
+    }
+    ```
 5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service) (sent to gameMaster too): 
 
         {
