@@ -328,7 +328,7 @@ version 0.0.1
     }
     ```
 
-Steps 6. and 7. are repeated until startCountdown is 0 (including).
+    Steps 6. and 7. are repeated until startCountdown is 0 (including).
 
 
 8. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
