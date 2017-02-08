@@ -126,7 +126,7 @@ version 0.0.1
     ```
 
 ### ❓ User connection flow (user (*abcd-1234-qwer-5678*) opens the *game.html* page with game-id *rsconf-2017*:
-1. [_qf-ui](https://github.com/games4nerds/_qd-ui) create a new ws connection to [fe-service](https://github.com/games4nerds/front-end-service). 
+1. [_qd-ui](https://github.com/games4nerds/_qd-ui) create a new ws connection to [fe-service](https://github.com/games4nerds/front-end-service). 
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
@@ -159,70 +159,78 @@ version 0.0.1
 
 ### ❓ User dis-connection flow (user (*abcd-1234-qwer-5678*) closes the *game.html* page with game-id *rsconf-2017*:
 
-1. [_qf-ui](https://github.com/games4nerds/_qd-ui) drops a ws connection to [fe-service](https://github.com/games4nerds/front-end-service).
+1. [_qd-ui](https://github.com/games4nerds/_qd-ui) drops a ws connection to [fe-service](https://github.com/games4nerds/front-end-service).
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
-        {
-            to: 'state-service',
-            message: {
-                name: 'user-disconnected',
-                sessionId: 'rsconf-2017',
-                userId: 'abcd-1234-qwer-5678',
-            }
+    ```js
+    {
+        to: 'state-service',
+        message: {
+            name: 'user-disconnected',
+            sessionId: 'rsconf-2017',
+            userId: 'abcd-1234-qwer-5678',
         }
+    }
+    ```
 
 ### ❓ Game master selects a puzzle (click on puzzle number 4):
 
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
-        {
-            to: 'front-service',
-            message: {
-                name: 'select-puzzle',
-                index: 3,
-                sessionId: 'rsconf-2017',
-            }
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'select-puzzle',
+            index: 3,
+            sessionId: 'rsconf-2017',
         }
+    }
+    ```
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
-        {
-            to: 'state-service',
-            message: {
-                name: 'puzzleIndex.set',
-                sessionId: 'rsconf-2017',
-                puzzleIndex: 3
-            }
+    ```js
+    {
+        to: 'state-service',
+        message: {
+            name: 'puzzleIndex.set',
+            sessionId: 'rsconf-2017',
+            puzzleIndex: 3
         }
+    }
+    ```
 
 3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
-        {
-            to: 'front-service',
-            message: {
-                name: 'puzzle.changed',
-                sessionId: 'rsconf-2017',
-                puzzleIndex: 3,
-                puzzleName: 'Map',
-                timeLimit: 180
-            }
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'puzzle.changed',
+            sessionId: 'rsconf-2017',
+            puzzleIndex: 3,
+            puzzleName: 'Map',
+            timeLimit: 180
         }
+    }
+    ```
 
 4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
-Player:
-
-        {
-            to: '_qd-ui',
-            message: {
-                name: 'puzzle.changed',
-                puzzleIndex: 3,
-                puzzleName: 'Map',
-                timeLimit: 180
-            }
+    Player:
+    ```js
+    {
+        to: '_qd-ui',
+        message: {
+            name: 'puzzle.changed',
+            puzzleIndex: 3,
+            puzzleName: 'Map',
+            timeLimit: 180
         }
-
+    }
+    ```
 ### ❓ Game master starts a round (click on the "Start" button):
 
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
