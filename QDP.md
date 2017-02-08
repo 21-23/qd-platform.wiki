@@ -245,7 +245,7 @@ version 0.0.1
     }
     ```
 
-2.  [fe-service](https://github.com/games4nerds/front-end-service) --> 
+2. [fe-service](https://github.com/games4nerds/front-end-service) --> 
 [redemption](https://github.com/games4nerds/redemption):
 
     ```js
@@ -259,7 +259,7 @@ version 0.0.1
     }
     ```
 
-3.[redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
     ```js
     {
@@ -276,10 +276,10 @@ version 0.0.1
     }
     ```
 
-4.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+4. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'roundPhase.changed',
@@ -292,7 +292,7 @@ version 0.0.1
 5. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
 
     ```js
-   {
+    {
         to: '_qd-ui',
         message: {
             name: 'roundPhase.changed',
@@ -305,7 +305,7 @@ version 0.0.1
 6.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
-   {
+    {
         to: 'front-service',
         message: {
             name: 'startCountdown.changed',
@@ -319,7 +319,7 @@ version 0.0.1
 7. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     ```js
-   {
+    {
         to: '_qd-ui',
         message: {
             name: 'startCountdown.changed',
@@ -331,7 +331,7 @@ version 0.0.1
 Steps 6. and 7. are repeated until startCountdown is 0 (including).
 
 
-8.  [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+8. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
     {
