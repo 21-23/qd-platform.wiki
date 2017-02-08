@@ -54,15 +54,16 @@ version 0.0.1
     ```
 3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
-        {
-            to: 'sandbox-service',
-            message: {
-                name: 'solution.evaluate',
-                solution: 'map()',
-                taskId: 'task-0'
-            }
+    ```js
+    {
+        to: 'sandbox-service',
+        message: {
+            name: 'solution.evaluate',
+            solution: 'map()',
+            taskId: 'task-0'
         }
-
+    }
+    ```
 4. [zandbak-service](https://github.com/games4nerds/zandbak-service) --> [redemption](https://github.com/games4nerds/redemption):
 
         {
