@@ -124,31 +124,36 @@ version 0.0.1
         }
     }
     ```
+
 ### ❓ User connection flow (user (*abcd-1234-qwer-5678*) opens the *game.html* page with game-id *rsconf-2017*:
 1. [_qf-ui](https://github.com/games4nerds/_qd-ui) create a new ws connection to [fe-service](https://github.com/games4nerds/front-end-service). 
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
-        {
-            to: 'state-service',
-            message: {
-                name: 'user-connected',
-                sessionId: 'rsconf-2017',
-                userId: 'abcd-1234-qwer-5678',
-            }
+    ```js
+    {
+        to: 'state-service',
+        message: {
+            name: 'user-connected',
+            sessionId: 'rsconf-2017',
+            userId: 'abcd-1234-qwer-5678',
         }
+    }
+    ```
 
 3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
-        {
-            to: 'front-service',
-            message: {
-                name: 'game-state',
-                sessionId: 'rsconf-2017',
-                userId: 'abcd-1234-qwer-5678',
-                ???
-            }
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'game-state',
+            sessionId: 'rsconf-2017',
+            userId: 'abcd-1234-qwer-5678',
+            ???
         }
+    }
+    ```
 
 4. redemption -> game-master???
 
