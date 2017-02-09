@@ -529,7 +529,7 @@ version 0.0.1
     {
         to: 'state-service',
         message: {
-            name: '???',
+            name: 'session.create',
             sessionId: 'rsconf-2017'
         }
     }
@@ -541,7 +541,7 @@ version 0.0.1
     {
         to: 'front-service',
         message: {
-            name: '???',
+            name: 'session.created',
             sessionId: 'rsconf-2017',
             state: ???
         }
