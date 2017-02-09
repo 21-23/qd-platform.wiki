@@ -358,7 +358,7 @@ version 0.0.1
         to: 'front-service',
         message: {
             name: 'roundPhase.changed',
-            roundPhase: "game",
+            roundPhase: "in-progress",
             sessionId: 'rsconf-2017'
         }
     }
@@ -371,7 +371,7 @@ version 0.0.1
         to: '_qd-ui',
         message: {
             name: 'roundPhase.changed',
-            roundPhase: "game"
+            roundPhase: "in-progress"
         }
     }
     ```
