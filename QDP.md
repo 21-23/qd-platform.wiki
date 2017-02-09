@@ -2,6 +2,8 @@
 
 version 0.0.1
 
+## Glossarium
+
 `Role` - `player` | `game-master`
 
 `Participant` - Player or Game Master, has `participantId` and `role`
@@ -20,7 +22,7 @@ version 0.0.1
 
 `Round phase` - current phase of `Round` (`idle` | `countdown` | `in-progress` | `end`)
 
-`Session` - a set of `Round`-s + `Participant`'s roles + `Score` (aggregate score)
+`Session` - a set of `Puzzle`-s + `Participant`'s roles + `Score` (aggregate score)
 
 ## Service Identities
 
