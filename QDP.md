@@ -4,25 +4,25 @@ version 0.0.1
 
 ## Glossarium
 
-`Role` - `player` | `game-master`
+**Role** - `player` | `game-master`
 
-`Participant` - Player or Game Master, has `participantId` and `role`
+**Participant** - Player or Game Master, has `participantId` and `role`
 
-`Puzzle` - a task with `input` and `expected` + options (time limit, sandbox + sandbox options)
+**Puzzle** - a task with `input` and `expected` + options (time limit, sandbox + sandbox options)
 
-`input` - the given data (piece of code)
+**input** - the given data (piece of code)
 
-`expected` - the goal that should be derived from `input`
+**expected** - the goal that should be derived from `input`
 
-`Solution` - `Participant`'s input for the given `Puzzle` (could be correct=true|false) + `time`
+**Solution** - `Participant`'s input for the given `Puzzle` (could be correct=true|false) + `time`
 
-`Score` - aggregation of `Solution`-s
+**Score** - aggregation of `Solution`-s
 
-`Round` - `Puzzle` + `Participant`-s + `Solution`-s + `Score` (round score) (could be current)
+**Round** - `Puzzle` + `Participant`-s + `Solution`-s + `Score` (round score) (could be current)
 
-`Round phase` - current phase of `Round` (`idle` | `countdown` | `in-progress` | `end`)
+**Round phase** - current phase of `Round` (`idle` | `countdown` | `in-progress` | `end`)
 
-`Session` - a set of `Puzzle`-s + `Participant`'s roles + `Score` (aggregate score)
+**Session** - a set of `Puzzle`-s + `Participant`'s roles + `Score` (aggregate score)
 
 ## Service Identities
 
