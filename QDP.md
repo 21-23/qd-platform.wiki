@@ -521,6 +521,43 @@ version 0.0.1
 
 
 ### ❓ Game master connects to their session:
+1. Game master [_qd-ui](https://github.com/games4nerds/_qd-ui) creates a socket connection to [fe-service](https://github.com/games4nerds/front-end-service)
 
+2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
+    ```js
+    {
+        to: 'state-service',
+        message: {
+            name: '???',
+            sessionId: 'rsconf-2017'
+        }
+    }
+    ```
+
+3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: '???',
+            sessionId: 'rsconf-2017',
+            state: ???
+        }
+    }
+    ```
+
+3. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+    Game Master
+
+    ```js
+    {
+        to: '_qd-ui',
+        message: {
+            name: '???',
+            state: ???
+        }
+    }
+    ```
 
