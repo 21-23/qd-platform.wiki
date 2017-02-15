@@ -198,7 +198,7 @@ version 0.0.1
 
 ### ❓ Game master selects a puzzle (click on puzzle number 4):
 
-1. [_qf-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
+1. [_qd-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
     {
@@ -206,7 +206,6 @@ version 0.0.1
         message: {
             name: 'select-puzzle',
             index: 3,
-            sessionId: 'rsconf-2017',
         }
     }
     ```
