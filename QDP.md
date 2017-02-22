@@ -148,7 +148,9 @@ version 0.0.1
     ```
 
 ### ❓ User connection flow (user (*abcd-1234-qwer-5678*) opens the *game.html* page with game-id *rsconf-2017*:
-1. [_qd-ui](https://github.com/games4nerds/_qd-ui) create a new ws connection to [fe-service](https://github.com/games4nerds/front-end-service). 
+1. [_qd-ui](https://github.com/games4nerds/_qd-ui) creates a new ws connection to [fe-service](https://github.com/games4nerds/front-end-service).
+
+1.1. [fe-service](https://github.com/games4nerds/front-end-service) Check if such user is already in lobby. If not - add to lobby. If yes - close the prev connection and go to next step.
 
 2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
 
@@ -158,7 +160,7 @@ version 0.0.1
         message: {
             name: 'user-connected',
             sessionId: 'rsconf-2017',
-            userId: 'abcd-1234-qwer-5678',
+            participantId: 'abcd-1234-qwer-5678',
         }
     }
     ```
@@ -169,15 +171,46 @@ version 0.0.1
     {
         to: 'front-service',
         message: {
-            name: 'game-state',
+            name: 'user-connected',
             sessionId: 'rsconf-2017',
-            userId: 'abcd-1234-qwer-5678',
-            ???
+            participantId: 'abcd-1234-qwer-5678',
+            role: 'player', // player | game-master
         }
     }
     ```
 
-4. redemption -> game-master???
+3.1. If the role was detected correctly [fe-service](https://github.com/games4nerds/front-end-service) moves user from lobby to participants hall according to role.
+
+4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+
+    GameMaster
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'new-user',
+            participantId: 'abcd-1234-qwer-5678',
+            displayName: 'John Walker'
+        }
+    }
+    ```
+
+5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+    Player
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'game-state',
+            sessionId: 'rsconf-2017',
+            participantId: 'abcd-1234-qwer-5678',
+            ??? state ???
+        }
+    }
+    ```
 
 ### ❓ User dis-connection flow (user (*abcd-1234-qwer-5678*) closes the *game.html* page with game-id *rsconf-2017*:
 
