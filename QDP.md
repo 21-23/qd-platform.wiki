@@ -2,7 +2,7 @@
 
 version 0.0.1
 
-## Glossarium
+## Glossary
 
 **Role** - `player` | `game-master`
 
