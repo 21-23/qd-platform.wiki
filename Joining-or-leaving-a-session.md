@@ -75,12 +75,26 @@
         message: {
             name: 'session.leave',
             sessionId: 'rsconf-2017',
-            userId: 'abcd-1234-qwer-5678',
+            participantId: 'abcd-1234-qwer-5678',
         }
     }
     ```
 
-3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+3. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+
+    GameMaster
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'participant.left',
+            participantId: 'abcd-1234-qwer-5678'
+        }
+    }
+    ```
+
+4. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
     {
