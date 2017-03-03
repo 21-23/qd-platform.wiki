@@ -30,7 +30,7 @@
     }
     ```
 
-    3.1. If the role was detected correctly [fe-service](https://github.com/games4nerds/front-end-service) moves user from lobby to participants hall according to role.
+    3.1. If the role was detected correctly [fe-service](https://github.com/games4nerds/front-end-service) moves user from lobby to participants hall according to role. If the lobby user is disconnected - [fe-service](https://github.com/games4nerds/front-end-service) sends to [redemption](https://github.com/games4nerds/redemption) `session.leave`. Nothing to [_qd-ui](https://github.com/games4nerds/_qd-ui).
 
 4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
