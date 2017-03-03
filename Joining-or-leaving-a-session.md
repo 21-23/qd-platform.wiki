@@ -63,6 +63,8 @@
     }
     ```
 
+[redemption](https://github.com/games4nerds/redemption) should also send the current stats of participant to GM
+
 ### ❓ Participant disconnection flow (participant (*abcd-1234-qwer-5678*) closes the *game.html* page with game-id *rsconf-2017*:
 
 1. [_qd-ui](https://github.com/games4nerds/_qd-ui) drops a ws connection to [fe-service](https://github.com/games4nerds/front-end-service).
