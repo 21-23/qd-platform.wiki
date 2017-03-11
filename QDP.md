@@ -111,7 +111,7 @@ version 0.0.1
     {
         to: 'front-service',
         message: {
-            name: 'start-round'
+            name: 'round.start'
         }
     }
     ```
@@ -290,7 +290,7 @@ version 0.0.1
     {
         to: 'front-service',
         message: {
-            name: 'end-round'
+            name: 'round.stop'
         }
     }
     ```
