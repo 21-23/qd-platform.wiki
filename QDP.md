@@ -54,7 +54,7 @@ version 0.0.1
     {
         to: 'front-service',
         message: {
-            name: 'select-puzzle',
+            name: 'puzzleIndex.set',
             index: 3,
         }
     }
