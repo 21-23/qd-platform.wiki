@@ -52,7 +52,7 @@
         }
     }
     ```
-5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service) (sent to gameMaster too): 
+5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service): 
 
     ```js
     {
