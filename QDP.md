@@ -160,7 +160,7 @@ version 0.0.1
     }
     ```
 
-5. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+5. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     ```js
     {
@@ -242,7 +242,7 @@ version 0.0.1
     }
     ```
 
-11. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qf-ui](https://github.com/games4nerds/_qd-ui):
+11. [fe-service](https://github.com/games4nerds/front-end-service) -> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     ```js
     {
@@ -377,13 +377,15 @@ version 0.0.1
         message: {
             name: 'score',
             roundScore: [{
-                participantId: 'abcd-1234-qwer-5678',                    
+                participantId: 'abcd-1234-qwer-5678',
+                displayName: 'John Walker'
                 time: 12, // s
                 length: 37,
                 correct: false
             }],
             aggregateScore: [{
-                participantId: 'abcd-1234-qwer-5678',                    
+                participantId: 'abcd-1234-qwer-5678',
+                displayName: 'John Walker'
                 time: 12 // s
             }]
         }
