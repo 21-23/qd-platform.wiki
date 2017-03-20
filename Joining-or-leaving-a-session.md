@@ -1,4 +1,4 @@
-### ❓ Participant connection flow (participant (*abcd-1234-qwer-5678*) opens the *game.html* page with game-id *rsconf-2017*:
+### ❓ Participant connection flow (participant (*abcd-1234-qwer-5678*) opens the *game.html* / *game-master.html* page with game-id *rsconf-2017*:
 1. [_qd-ui](https://github.com/games4nerds/_qd-ui) creates a new ws connection to [fe-service](https://github.com/games4nerds/front-end-service).
 
     1.1. [fe-service](https://github.com/games4nerds/front-end-service) Check if such user is already in lobby. If not - add to lobby. If yes - close the prev connection and go to next step.
@@ -47,7 +47,91 @@
     }
     ```
 
-5. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+5. [IF player] [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'session.state',
+            sessionId: 'rsconf-2017',
+            participantId: 'abcd-1234-qwer-5678',
+            puzzleIndex: 4,
+            puzzleCount: 10,
+            puzzle: {
+                name: 'Puzzle name',
+                input: '[{ ... }]',
+                expected: '[1, 2, 3]'
+            },
+            roundPhase: 'in-progress',
+            roundCountdown: 55, // s
+            startCountdown: 0, // s
+            playerInput: 'map(() => {})'
+        }
+    }
+    ```
+
+6. [IF game.html] [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'session.state',
+            puzzleIndex: 4,
+            puzzleCount: 10,
+            puzzle: {
+                name: 'Puzzle name',
+                input: '[{ ... }]',
+                expected: '[1, 2, 3]'
+            },
+            roundPhase: 'in-progress',
+            roundCountdown: 55, // s
+            startCountdown: 0, // s
+            playerInput: 'map(() => {})'
+        }
+    }
+    ```
+
+    After session state restore UI (game.html) MUST send the restored `playerInput` as a solution for validation. It will force solution flow => current round stats update
+
+7. [IF game master] [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'session.state',
+            sessionId: 'rsconf-2017',
+            participantId: 'abcd-1234-qwer-5678',
+            puzzleIndex: 4,
+            puzzleCount: 10,
+            puzzle: {
+                name: 'Puzzle name',
+                input: '[{ ... }]',
+                expected: '[1, 2, 3]'
+            },
+            roundPhase: 'in-progress',
+            roundCountdown: 55, // s
+            startCountdown: 0, // s
+            playerInput: 'map(() => {})',
+            score: {
+                roundScore: [{
+                    participantId: 'abcd-1234-qwer-5678',
+                    time: 12, // s
+                    length: 37,
+                    correct: false
+                }],
+                aggregateScore: [{
+                    participantId: 'abcd-1234-qwer-5678',                    
+                    time: 12 // s
+                }]
+            }
+        }
+    }
+    ```
+
+8. [IF game-master.html] [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     Player
 
@@ -55,15 +139,36 @@
     {
         to: 'front-service',
         message: {
-            name: 'game-state',
-            sessionId: 'rsconf-2017',
-            participantId: 'abcd-1234-qwer-5678',
-            ??? state ???
+            name: 'session.state',
+            puzzleIndex: 4,
+            puzzleCount: 10,
+            puzzle: {
+                name: 'Puzzle name',
+                input: '[{ ... }]',
+                expected: '[1, 2, 3]'
+            },
+            roundPhase: 'in-progress',
+            roundCountdown: 55, // s
+            startCountdown: 0, // s
+            playerInput: 'map(() => {})',
+            score: {
+                roundScore: [{
+                    participantId: 'abcd-1234-qwer-5678',
+                    displayName: 'Mick Jagger',
+                    time: 12, // s
+                    length: 37,
+                    correct: false
+                }],
+                aggregateScore: [{
+                    participantId: 'abcd-1234-qwer-5678',
+                    displayName: 'Mick Jagger',
+                    time: 12 // s
+                }]
+            }
         }
     }
     ```
 
-[redemption](https://github.com/games4nerds/redemption) should also send the current stats of participant to GM
 
 ### ❓ Participant disconnection flow (participant (*abcd-1234-qwer-5678*) closes the *game.html* page with game-id *rsconf-2017*:
 
