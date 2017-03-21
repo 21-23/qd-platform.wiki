@@ -78,6 +78,7 @@
         to: 'front-service',
         message: {
             name: 'session.state',
+            displayName: 'Bat Man',
             puzzleIndex: 4,
             puzzleCount: 10,
             puzzle: {
@@ -114,7 +115,6 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            playerInput: 'map(() => {})',
             score: {
                 roundScore: [{
                     participantId: 'abcd-1234-qwer-5678',
@@ -133,13 +133,13 @@
 
 8. [IF game-master.html] [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
-    Player
 
     ```js
     {
         to: 'front-service',
         message: {
             name: 'session.state',
+            displayName: 'Bat Man',
             puzzleIndex: 4,
             puzzleCount: 10,
             puzzle: {
@@ -150,7 +150,6 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            playerInput: 'map(() => {})',
             score: {
                 roundScore: [{
                     participantId: 'abcd-1234-qwer-5678',
