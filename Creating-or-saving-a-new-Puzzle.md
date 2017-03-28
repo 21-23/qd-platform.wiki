@@ -27,18 +27,7 @@
         to: '???',
         message: {
             name: 'puzzle.created',
-            puzzle: {
-                id: '...',
-                name: 'Unique age',
-                input{JSON}: '...',
-                expected{JSON}: '...',
-                timeLimit: 180, // s
-                sandboxSettings: {
-                    timeout: 50, // ms
-                    reloadWorkers: false,
-                    refillWorkers: false
-                }
-            }
+            puzzleId: '...'
         }
     }
     ```
