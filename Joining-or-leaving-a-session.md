@@ -61,9 +61,11 @@
             puzzle: {
                 name: 'Puzzle name',
                 input: '[{ ... }]',
-                expected: '[1, 2, 3]'
+                expected: '[1, 2, 3]',
+                timeLimit: 240 // s
             },
             roundPhase: 'in-progress',
+            timeLimit: 240, // s
             roundCountdown: 55, // s
             startCountdown: 0, // s
             playerInput: 'map(() => {})'
@@ -84,7 +86,8 @@
             puzzle: {
                 name: 'Puzzle name',
                 input: '[{ ... }]',
-                expected: '[1, 2, 3]'
+                expected: '[1, 2, 3]',
+                timeLimit: 240 // s
             },
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
