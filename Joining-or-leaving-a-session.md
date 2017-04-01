@@ -112,7 +112,8 @@
             puzzle: {
                 name: 'Puzzle name',
                 input: '[{ ... }]',
-                expected: '[1, 2, 3]'
+                expected: '[1, 2, 3]',
+                timeLimit: 240 // s
             },
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
@@ -147,7 +148,8 @@
             puzzle: {
                 name: 'Puzzle name',
                 input: '[{ ... }]',
-                expected: '[1, 2, 3]'
+                expected: '[1, 2, 3]',
+                timeLimit: 240 // s
             },
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
