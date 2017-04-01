@@ -123,8 +123,7 @@ version 0.0.1
     {
         to: 'state-service',
         message: {
-            name: 'roundPhase.set',
-            roundPhase: "countdown",
+            name: 'round.start',
             sessionId: 'rsconf-2017'
         }
     }
@@ -302,8 +301,7 @@ version 0.0.1
     {
         to: 'state-service',
         message: {
-            name: 'roundPhase.set',
-            roundPhase: "end",
+            name: 'round.stop',
             sessionId: 'rsconf-2017'
         }
     }
