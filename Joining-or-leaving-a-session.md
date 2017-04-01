@@ -65,7 +65,6 @@
                 timeLimit: 240 // s
             },
             roundPhase: 'in-progress',
-            timeLimit: 240, // s
             roundCountdown: 55, // s
             startCountdown: 0, // s
             playerInput: 'map(() => {})'
