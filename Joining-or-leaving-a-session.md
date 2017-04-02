@@ -38,7 +38,7 @@
 
     ```js
     {
-        to: 'front-service',
+        to: '_qd-ui',
         message: {
             name: 'participant.joined',
             participantId: 'abcd-1234-qwer-5678',
@@ -76,7 +76,7 @@
 
     ```js
     {
-        to: 'front-service',
+        to: '_qd-ui',
         message: {
             name: 'session.state',
             displayName: 'Bat Man',
@@ -139,7 +139,7 @@
 
     ```js
     {
-        to: 'front-service',
+        to: '_qd-ui',
         message: {
             name: 'session.state',
             displayName: 'Bat Man',
@@ -209,7 +209,7 @@
 
     ```js
     {
-        to: 'front-service',
+        to: '_qd-ui',
         message: {
             name: 'participant.left',
             participantId: 'abcd-1234-qwer-5678'
