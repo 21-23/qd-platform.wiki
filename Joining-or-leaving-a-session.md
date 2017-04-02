@@ -190,7 +190,20 @@
     }
     ```
 
-3. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
+3. [fe-service](https://github.com/games4nerds/redemption) --> [_qd-ui](https://github.com/games4nerds/front-end-service):
+
+    ```js
+    {
+        to: 'front-service',
+        message: {
+            name: 'participant.left',
+            sessionId: 'rsconf-2017',
+            participantId: 'abcd-1234-qwer-5678'
+        }
+    }
+    ```
+
+4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
 
     GameMaster
 
@@ -199,19 +212,6 @@
         to: 'front-service',
         message: {
             name: 'participant.left',
-            participantId: 'abcd-1234-qwer-5678'
-        }
-    }
-    ```
-
-4. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
-
-    ```js
-    {
-        to: 'front-service',
-        message: {
-            name: 'participant.left',
-            sessionId: 'rsconf-2017',
             participantId: 'abcd-1234-qwer-5678'
         }
     }
