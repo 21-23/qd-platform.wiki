@@ -33,7 +33,7 @@
 
     3.1. If the role was detected correctly [fe-service](https://github.com/games4nerds/front-end-service) moves user from lobby to participants hall according to role. If the lobby user is disconnected - [fe-service](https://github.com/games4nerds/front-end-service) sends to [redemption](https://github.com/games4nerds/redemption) `session.leave`. Nothing to [_qd-ui](https://github.com/games4nerds/_qd-ui).
     
-    3.2 If the requested role is different from the participant's role in state-service - state service rejects the participant, fe-service rejects the connection:
+    3.2 If the requested role is different from the participant's role in state-service - state service rejects the participant, fe-service rejects the connection (see Participant disconnection flow):
 
     [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
@@ -206,15 +206,15 @@
     }
     ```
 
-3. [fe-service](https://github.com/games4nerds/redemption) --> [_qd-ui](https://github.com/games4nerds/front-end-service):
+3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
     {
-        to: 'front-service',
+        to: 'state-service',
         message: {
             name: 'participant.left',
             sessionId: 'rsconf-2017',
-            participantId: 'abcd-1234-qwer-5678'
+            participantId: 'abcd-1234-qwer-5678',
         }
     }
     ```
