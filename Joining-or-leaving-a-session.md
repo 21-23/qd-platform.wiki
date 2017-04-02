@@ -41,7 +41,7 @@
     {
         to: 'front-service',
         message: {
-            name: 'participant.deny',
+            name: 'participant.kick',
             sessionId: 'rsconf-2017',
             participantId: 'abcd-1234-qwer-5678'
         }
