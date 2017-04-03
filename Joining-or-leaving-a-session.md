@@ -69,7 +69,7 @@
     {
         to: 'front-service',
         message: {
-            name: 'session.state',
+            name: 'player.sessionState',
             sessionId: 'rsconf-2017',
             participantId: 'abcd-1234-qwer-5678',
             puzzleIndex: 4,
@@ -94,7 +94,7 @@
     {
         to: '_qd-ui',
         message: {
-            name: 'session.state',
+            name: 'player.sessionState',
             displayName: 'Bat Man',
             puzzleIndex: 4,
             puzzleCount: 10,
@@ -120,7 +120,7 @@
     {
         to: 'front-service',
         message: {
-            name: 'session.state',
+            name: 'gameMaster.sessionState',
             sessionId: 'rsconf-2017',
             participantId: 'abcd-1234-qwer-5678',
             puzzleIndex: 4,
@@ -157,7 +157,7 @@
     {
         to: '_qd-ui',
         message: {
-            name: 'session.state',
+            name: 'gameMaster.sessionState',
             displayName: 'Bat Man',
             puzzleIndex: 4,
             puzzleCount: 10,
