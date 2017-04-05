@@ -35,7 +35,7 @@ version 0.0.1
 
 *-->* - [arnaux](https://github.com/games4nerds/arnaux) based message
 
-### ✅ [Arnaux](https://github.com/games4nerds/arnaux) chekin ([helper](https://github.com/games4nerds/message-factory/blob/master/app/arnaux-messages.js#L6)):
+### ✅ [Arnaux](https://github.com/games4nerds/arnaux) cheсk-in ([helper](https://github.com/games4nerds/message-factory/blob/master/app/arnaux-messages.js#L6)):
 ```js
 {
     to: 'messenger',
@@ -45,63 +45,6 @@ version 0.0.1
     }
 }
 ```
-
-### ❓ Game master selects a puzzle (click on puzzle number 4):
-
-1. [_qd-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
-
-    ```js
-    {
-        to: 'front-service',
-        message: {
-            name: 'puzzleIndex.set',
-            index: 3,
-        }
-    }
-    ```
-
-2. [fe-service](https://github.com/games4nerds/front-end-service) --> [redemption](https://github.com/games4nerds/redemption):
-
-    ```js
-    {
-        to: 'state-service',
-        message: {
-            name: 'puzzleIndex.set',
-            sessionId: 'rsconf-2017',
-            puzzleIndex: 3
-        }
-    }
-    ```
-
-3. [redemption](https://github.com/games4nerds/redemption) --> [fe-service](https://github.com/games4nerds/front-end-service):
-
-    ```js
-    {
-        to: 'front-service',
-        message: {
-            name: 'puzzle.changed',
-            sessionId: 'rsconf-2017',
-            puzzleIndex: 3,
-            puzzleName: 'Map',
-            timeLimit: 180
-        }
-    }
-    ```
-
-4. [fe-service](https://github.com/games4nerds/front-end-service) --> [_qd-ui](https://github.com/games4nerds/_qd-ui):
-
-    Player:
-    ```js
-    {
-        to: '_qd-ui',
-        message: {
-            name: 'puzzle.changed',
-            puzzleIndex: 3,
-            puzzleName: 'Map',
-            timeLimit: 180
-        }
-    }
-    ```
 
 ### ❓ Game master starts a round (click on the "Start" button):
 
