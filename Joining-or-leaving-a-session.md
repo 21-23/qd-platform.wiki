@@ -134,18 +134,13 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            score: {
-                roundScore: [{
-                    participantId: 'abcd-1234-qwer-5678',
-                    time: 12, // s
-                    length: 37,
-                    correct: false
-                }],
-                aggregateScore: [{
-                    participantId: 'abcd-1234-qwer-5678',                    
-                    time: 12 // s
-                }]
-            }
+            participants: [{
+                participantId: 'abcd-1234-qwer-5678',
+                inputLength: 37,
+                solution: null | { time{seconds}, code }
+                score: null | time
+                aggregateScore: null | time{seconds}
+            }]
         }
     }
     ```
@@ -170,20 +165,14 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            score: {
-                roundScore: [{
-                    participantId: 'abcd-1234-qwer-5678',
-                    displayName: 'Mick Jagger',
-                    time: 12, // s
-                    length: 37,
-                    correct: false
-                }],
-                aggregateScore: [{
-                    participantId: 'abcd-1234-qwer-5678',
-                    displayName: 'Mick Jagger',
-                    time: 12 // s
-                }]
-            }
+            participants: [{
+                participantId: 'abcd-1234-qwer-5678',
+                displayName: 'John Walker',
+                inputLength: 37,
+                solution: null | { time{seconds}, code }
+                score: null | time
+                aggregateScore: null | time{seconds}
+            }]            
         }
     }
     ```
