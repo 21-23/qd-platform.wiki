@@ -137,8 +137,7 @@
             participants: [{
                 participantId: 'abcd-1234-qwer-5678',
                 inputLength: 37,
-                solution: null | { time{seconds}, code }
-                score: null | time
+                solution: null | { time{seconds}, code, correct },
                 aggregateScore: null | time{seconds}
             }]
         }
@@ -169,8 +168,7 @@
                 participantId: 'abcd-1234-qwer-5678',
                 displayName: 'John Walker',
                 inputLength: 37,
-                solution: null | { time{seconds}, code }
-                score: null | time
+                solution: null | { time{seconds}, code, correct },
                 aggregateScore: null | time{seconds}
             }]            
         }
