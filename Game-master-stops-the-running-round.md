@@ -1,5 +1,7 @@
 ### ❓ Game master stops the round (click on the "Stop" button):
 
+Note: Steps 4-7 are also valid when round time runs out.
+
 1. [_qd-ui](https://github.com/games4nerds/_qd-ui) -> [fe-service](https://github.com/games4nerds/front-end-service):
 
     ```js
@@ -68,15 +70,13 @@
         message: {
             name: 'score',
             sessionId: 'rsconf-2017',                
-            roundScore: [{
-                participantId: 'abcd-1234-qwer-5678',                    
-                time: 12, // s
-                length: 37,
-                correct: false
-            }],
-            aggregateScore: [{
-                participantId: 'abcd-1234-qwer-5678',                    
-                time: 12 // s
+            participants: [{
+                participantId: 'abcd-1234-qwer-5678',
+                displayName: 'John Walker',
+                inputLength: 37,
+                solution: null | { time{seconds}, code }
+                score: null | time
+                aggregateScore: null | time{seconds}
             }]
         }
     }
@@ -91,17 +91,13 @@
         to: '_qd-ui',
         message: {
             name: 'score',
-            roundScore: [{
+            participants: [{
                 participantId: 'abcd-1234-qwer-5678',
-                displayName: 'John Walker'
-                time: 12, // s
-                length: 37,
-                correct: false
-            }],
-            aggregateScore: [{
-                participantId: 'abcd-1234-qwer-5678',
-                displayName: 'John Walker'
-                time: 12 // s
+                displayName: 'John Walker',
+                inputLength: 37,
+                solution: null | { time{seconds}, code }
+                score: null | time
+                aggregateScore: null | time{seconds}
             }]
         }
     }
