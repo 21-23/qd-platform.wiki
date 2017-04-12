@@ -74,8 +74,7 @@ Note: Steps 4-7 are also valid when round time runs out.
                 participantId: 'abcd-1234-qwer-5678',
                 displayName: 'John Walker',
                 inputLength: 37,
-                solution: null | { time{seconds}, code }
-                score: null | time
+                solution: null | { time{seconds}, code, correct },
                 aggregateScore: null | time{seconds}
             }]
         }
@@ -95,8 +94,7 @@ Note: Steps 4-7 are also valid when round time runs out.
                 participantId: 'abcd-1234-qwer-5678',
                 displayName: 'John Walker',
                 inputLength: 37,
-                solution: null | { time{seconds}, code }
-                score: null | time
+                solution: null | { time{seconds}, code, correct }
                 aggregateScore: null | time{seconds}
             }]
         }
