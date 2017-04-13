@@ -134,7 +134,7 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            participants: [{
+            players: [{
                 participantId: 'abcd-1234-qwer-5678',
                 inputLength: 37,
                 solution: null | { time{seconds}, code, correct },
@@ -164,7 +164,7 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            participants: [{
+            players: [{
                 participantId: 'abcd-1234-qwer-5678',
                 displayName: 'John Walker',
                 inputLength: 37,
