@@ -70,7 +70,7 @@ Note: Steps 4-7 are also valid when round time runs out.
         message: {
             name: 'score',
             sessionId: 'rsconf-2017',                
-            participants: [{
+            players: [{
                 participantId: 'abcd-1234-qwer-5678',
                 inputLength: 37,
                 solution: null | { time{seconds}, code, correct },
@@ -89,7 +89,7 @@ Note: Steps 4-7 are also valid when round time runs out.
         to: '_qd-ui',
         message: {
             name: 'score',
-            participants: [{
+            players: [{
                 participantId: 'abcd-1234-qwer-5678',
                 displayName: 'John Walker',
                 inputLength: 37,
