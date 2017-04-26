@@ -83,7 +83,8 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            playerInput: 'map(() => {})'
+            playerInput: 'map(() => {})',
+            solved: true
         }
     }
     ```
@@ -107,7 +108,8 @@
             roundPhase: 'in-progress',
             roundCountdown: 55, // s
             startCountdown: 0, // s
-            playerInput: 'map(() => {})'
+            playerInput: 'map(() => {})',
+            solved: true
         }
     }
     ```
