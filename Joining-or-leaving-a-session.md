@@ -84,7 +84,12 @@
             roundCountdown: 55, // s
             startCountdown: 0, // s
             playerInput: 'map(() => {})',
-            solved: true
+            solution{null|Object}: {
+                error{null|String}: 'whoa, whoa',
+                result{null|String}: null,
+                correct: false,
+                time: 2123 // ms
+            }
         }
     }
     ```
@@ -109,7 +114,12 @@
             roundCountdown: 55, // s
             startCountdown: 0, // s
             playerInput: 'map(() => {})',
-            solved: true
+            solution{null|Object}: {
+                error{null|String}: 'whoa, whoa',
+                result{null|String}: null,
+                correct: false,
+                time: 2123 // ms
+            }
         }
     }
     ```
