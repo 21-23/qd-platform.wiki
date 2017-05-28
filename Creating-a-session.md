@@ -5,11 +5,11 @@
         to: 'state-service',
         message: {
             name: 'session.create',
-            gameMasterId: "ggygax",
-            alias: "rs-noumea-2037",
+            gameMasterId: 'ggygax',
+            alias: 'rs-noumea-2037',
             puzzles: [
-                "5896695051468e81a900000a",
-                "5896695051468e81a900000b"
+                '5896695051468e81a900000a',
+                '5896695051468e81a900000b'
             ]
         }
     }
