@@ -5,7 +5,8 @@
         to: 'state-service',
         message: {
             name: 'session.create',
-            gameMaster: { uid: "ggygax" }, 
+            gameMasterId: "ggygax",
+            alias: "rs-noumea-2037",
             puzzles: [
                 "5896695051468e81a900000a",
                 "5896695051468e81a900000b"
