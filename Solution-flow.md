@@ -48,7 +48,8 @@
             name: 'solution.evaluated',
             taskId: 'task-0',
             error{null|String}: "PipeError: EPIPE",
-            result{null|String}: "[14, 18]"
+            result{null|String}: "[14, 18]",
+            correct{correct|partial|incorrect|undefined}: 'incorrect'
         }
     }
     ```
@@ -65,7 +66,7 @@
             result{null|String}: "[14, 18]",
             time: 201200, //ms
             length: 37,
-            correct: false
+            correct{correct|partial|incorrect|undefined}: 'incorrect'
         }
     }
     ```
@@ -81,7 +82,7 @@
             error{null|String}: "TypeError: :(",
             result{null|String}: "[14, 18]",
             time: 2, //s
-            correct: false
+            correct{correct|partial|incorrect|undefined}: 'incorrect'
         }
     }
     ```
@@ -95,7 +96,7 @@
             participantId: 'abcd-1234-qwer-5678',
             time: 2, //s
             length: 37,
-            correct: false
+            correct{correct|partial|incorrect|undefined}: 'incorrect'
         }
     }
     ```
