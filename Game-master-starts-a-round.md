@@ -32,6 +32,10 @@
         message: {
             name: 'sandbox.set',
             input{JSON}: '[]',
+            expected{JSON}: '[]',
+            hidden: [
+                { input{JSON}: '[][]', expected{JSON}: '[][]' }
+            ]
             settings: {
                 timeout: 50,
                 reloadWorkers: false,
