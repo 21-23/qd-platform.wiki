@@ -23,7 +23,7 @@
     }
     ```
 
-3. [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
+3. IF session is in progress (round is in progress) [redemption](https://github.com/games4nerds/redemption) --> [zandbak-service](https://github.com/games4nerds/zandbak-service):
 
     ```js
     {
