@@ -4,7 +4,7 @@
 
     ```js
     {
-        to: 'sandbox-service',
+        to: 'state-service',
         message: {
             name: 'checkin',
             identity: 'sandbox-service'
