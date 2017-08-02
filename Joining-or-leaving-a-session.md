@@ -87,7 +87,7 @@
             solution{null|Object}: {
                 error{null|String}: 'whoa, whoa',
                 result{null|String}: null,
-                correct: false,
+                correct{correct|partial|incorrect|undefined}: 'incorrect'
                 time: 2123 // ms
             }
         }
@@ -117,7 +117,7 @@
             solution{null|Object}: {
                 error{null|String}: 'whoa, whoa',
                 result{null|String}: null,
-                correct: false,
+                correct{correct|partial|incorrect|undefined}: 'incorrect'
                 time: 2123 // ms
             }
         }
